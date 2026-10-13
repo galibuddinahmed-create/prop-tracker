@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { closeDb, db, getSettings } from './appDb'
 import { backupTo } from './backup'
 import { registerIpc } from './ipc'
+import icon from '../../build/icon.png?asset'
 
 // Optional data folder override, e.g. for a portable copy or a throwaway test profile.
 if (process.env['PROP_TRACKER_DATA_DIR']) app.setPath('userData', process.env['PROP_TRACKER_DATA_DIR'])
@@ -19,6 +20,7 @@ function createWindow(): void {
     backgroundColor: '#09090b',
     autoHideMenuBar: true,
     title: 'Prop Tracker',
+    icon,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: true,

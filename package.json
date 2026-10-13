@@ -12,7 +12,8 @@
     "start": "electron-vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
     "test": "vitest run",
-    "dist": "npm run build && electron-builder --win"
+    "dist": "npm run build && electron-builder --win && node scripts/copy-installer.js",
+    "icons": "electron scripts/make-icons.js"
   },
   "dependencies": {
     "better-sqlite3": "^13.0.3"

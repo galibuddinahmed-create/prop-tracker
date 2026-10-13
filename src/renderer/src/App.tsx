@@ -127,9 +127,17 @@ export default function App() {
       <div className="flex h-full">
         <aside className="flex w-56 shrink-0 flex-col gap-4 border-r border-zinc-800/80 bg-zinc-950 px-3 py-4">
           <div className="flex items-center gap-2 px-1.5">
-            <div className="grid size-7 place-items-center rounded-md bg-gradient-to-br from-sky-500 to-emerald-500 text-xs font-bold text-white">
-              PT
-            </div>
+            <svg viewBox="0 0 256 256" className="size-7 shrink-0" aria-hidden>
+              <defs>
+                <linearGradient id="logo-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#0ea5e9" />
+                  <stop offset="1" stopColor="#10b981" />
+                </linearGradient>
+              </defs>
+              <rect width="256" height="256" rx="56" fill="url(#logo-bg)" />
+              <path d="M50 196H94V156H134V116H174V50" fill="none" stroke="#fff" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M174 50L212 64L174 78Z" fill="#fff" stroke="#fff" strokeWidth="8" strokeLinejoin="round" />
+            </svg>
             <span className="text-sm font-semibold text-zinc-100">Prop Tracker</span>
           </div>
           <LoginSearch />
