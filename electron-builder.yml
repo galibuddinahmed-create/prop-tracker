@@ -1,0 +1,26 @@
+appId: com.galib.proptracker
+productName: Prop Tracker
+directories:
+  buildResources: build
+  output: dist
+files:
+  - out/**
+  - package.json
+  # better-sqlite3 ships C sources and prebuilt binaries for every OS; the app only needs the Windows one.
+  - '!node_modules/better-sqlite3/{src,deps}/**'
+  - '!node_modules/better-sqlite3/binding.gyp'
+  - '!node_modules/better-sqlite3/prebuilds/{darwin,linux,linuxmusl}-*'
+asarUnpack:
+  - '**/*.node'
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: Prop-Tracker-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Prop Tracker
+# The SQLite driver uses a prebuilt N-API binary, so nothing needs compiling for Electron.
+npmRebuild: false
